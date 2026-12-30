@@ -91,6 +91,8 @@ h2 { font-size: 1.9rem; }
 .quad .panel .art { height: calc(100% - 14rem); }
 .quad strong { font-size: 1.35rem; margin: .2rem 0; }
 
+.cells button.hint { background: var(--boy); animation: pop .35s; }
+
 /* 他聽到什麼 */
 .line { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%) rotate(-3deg); background: #fff; border: .3rem solid var(--ink); padding: 1rem 2rem; font-weight: 900; font-size: min(3.2rem, 7vw); line-height: 1.3; text-align: center; width: max-content; max-width: 88%; animation: slamc .28s; }
 @keyframes slamc { from { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }

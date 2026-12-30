@@ -159,18 +159,28 @@ function waiting() {
     let n = 0;
     const tick = () => {
       if (n === WAIT.push.length) return win();
+      if (n === 2) {
+        $("#low .cells").classList.add("four");
+        $("#low .cells").insertAdjacentHTML("beforeend", `<button type="button" class="hint">${WAIT.hint}</button>`);
+        $("#low .hint").onclick = point;
+      }
       $(".cap.bl").innerHTML = `<b>${WAIT.push[n++]}</b>`; timer = setTimeout(tick, 2500);
     };
     low(`<div class="cells">${WAIT.opts.map(o => `<button type="button">${o}</button>`).join("")}</div>`).forEach((b, k) => b.onclick = () => {
       clearTimeout(timer); misses++; sound.thud(); shake($(".panel"));
       $(".cap.bl").innerHTML = "<b>太快了！</b>";
-      after("", `<span>${WAIT.fail[k]}</span><b>三個按鈕都不對。再來一次，想想看還能怎麼做。</b>`, "再來一次").onclick = run;
+      after("", `<span>${WAIT.fail[k]}</span><b>先不要急，再來一次。等一下，看看會出現什麼。</b>`, "再來一次").onclick = run;
     });
     tick();
   };
+  const point = () => {
+    clearTimeout(timer); sound.good();
+    $(".panel").innerHTML = `${art({ img: "wait_point", pos: "50% 78%" })}<p class="cap tl"><b>你沒有說話，只用手指</b></p>`;
+    after("ok", `<b>${WAIT.point}</b>`, "然後……").onclick = win;
+  };
   const win = () => {
     sound.good();
-    $(".panel").innerHTML = `${art({ img: "wait_good" })}<p class="cap tl"><b>你忍住了</b></p><p class="sfx">唰！</p>`;
+    $(".panel").innerHTML = `${art({ img: "wait_good" })}<p class="cap tl"><b>他自己做到了</b></p><p class="sfx">唰！</p>`;
     after("ok", `<b>${WAIT.win}</b><span>他做到了，馬上說：「你自己把書包拉上了，很棒！」</span>`, "開始小暄的一天").onclick = () => { sound.bell(); go(cur + 1); };
   };
   start();
@@ -310,7 +320,7 @@ const PAGES = [
   { n: "先當一次小暄", m: "3 分", f: intro, tip: "請一位同事來按。最後的「啊——！」按下去後停 3 秒，問：「剛剛你有什麼感覺？」" },
   { n: "看到這個，先做什麼", m: "4 分", f: actions, tip: "前 4 格全場一起選。第 4 格很多人會選找人手，可以問大家：「你自己還可以先試什麼？」「情緒不等人」請一位老師上來按，可以故意不按，讓大家看情緒怎麼升上去。" },
   { n: "他聽到什麼", m: "3 分", f: phrases, tip: "每一句先請一位同事換句話說，再揭曉。說法不必一字不差。" },
-  { n: "你說完了，然後呢", m: "1 分", f: waiting, tip: "不要先透露答案。忍住 10 秒不按才會過關，幾乎每個人都會按下去。" },
+  { n: "你說完了，然後呢", m: "1 分", f: waiting, tip: "不要先透露答案。前三個按鈕都太快；等 5 秒會出現「指一指拉鍊」，按它或一直不按都會過關。" },
   ...CASES.map((c, i) => ({ n: c.time + " " + c.title, m: ["2 分", "3 分", "3 分", "1.5 分", "2 分", "1.5 分"][i], f: () => episode(c), tip: ["請大家先舉手表決，再按「用他的眼睛看」，問有沒有人要改答案。", "選項聽起來都很有耐心，請選的人說說理由，再看後果。", "第一題的三個選項全部不對，先不要說。三個都試完，才會出現第四個做法。", "大家可能會選追上去拉住他。問問看：在樓梯口拉扯會怎樣？", "有一個選項看起來有效。記得按「隔天……」，看後來發生什麼事。", "有一個選項看起來有效。記得按「隔天……」。"][i] })),
   { n: "我負責哪一段", m: "2 分", f: roles, tip: "先看任課老師，再請大家找自己的角色。" },
   { n: "帶走三件事", m: "1 分", f: three, tip: "請大家一起說一次。" },
@@ -350,4 +360,4 @@ addEventListener("keydown", e => {
 addEventListener("hashchange", route);
 route();
 // 先載好圖片，換格才不會停頓
-addEventListener("load", () => new Set([...CARDS, ...CARDS.map(c => ({ img: c.good })), ...PHRASES, ...PHRASES.map(p => ({ img: p.after })), { img: "pov_angry" }, { img: "pov_mute" }, ...CHAIN, { img: "wait" }, { img: "wait_good" }, ...CASES.flatMap(c => c.steps.flatMap(s => s.opts.flatMap(o => o.later || []))), ...CASES.flatMap(c => [{ img: c.pov }, ...c.steps, ...c.steps.flatMap(s => s.opts)])].map(x => x.img)).forEach(n => { new Image().src = src(n); }));
+addEventListener("load", () => new Set([...CARDS, ...CARDS.map(c => ({ img: c.good })), ...PHRASES, ...PHRASES.map(p => ({ img: p.after })), { img: "pov_angry" }, { img: "pov_mute" }, ...CHAIN, { img: "wait" }, { img: "wait_point" }, { img: "wait_good" }, ...CASES.flatMap(c => c.steps.flatMap(s => s.opts.flatMap(o => o.later || []))), ...CASES.flatMap(c => [{ img: c.pov }, ...c.steps, ...c.steps.flatMap(s => s.opts)])].map(x => x.img)).forEach(n => { new Image().src = src(n); }));
