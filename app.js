@@ -98,7 +98,7 @@ function intro() {
 }
 
 let misses = 0; // 今天踩到幾個陷阱
-const actionCells = () => `<div class="cells">${[1, 2, 3].map(n => `<button type="button">${ACTIONS[n].do}</button>`).join("")}</div>`;
+const actionCells = () => `<div class="cells four">${[1, 2, 3, 4].map(n => `<button type="button">${ACTIONS[n].do}</button>`).join("")}</div>`;
 const low = html => { $("#low").innerHTML = html; return $$("#low button"); };
 const after = (cls, txt, btn) => low(`<div class="after ${cls}"><p class="txt">${txt}</p><button class="act" type="button">${btn}</button></div>`)[0];
 
@@ -113,6 +113,7 @@ function actions() {
   const ask = c => low(actionCells()).forEach((b, k) => b.onclick = () => {
     if (k + 1 !== c.l) { sound.thud(); shake($(".panel")); after("", c.no[k + 1], "換一個做法").onclick = () => ask(c); return; }
     sound.good();
+    $(".panel .art").outerHTML = art({ img: c.good });
     after("ok", `<b>${ACTIONS[c.l].do}</b><span>${ACTIONS[c.l].more}</span>`, i + 1 < CARDS.length ? "下一格" : "來真的").onclick = () => { i++; draw(); };
   });
   const ready = () => {
@@ -136,14 +137,15 @@ function actions() {
         $(".panel").insertAdjacentHTML("beforeend", `<p class="nope">${c.no[n + 1]}</p>`); return;
       }
       clearTimeout(timer); $$(".timer,.nope").forEach(x => x.remove()); sound.good();
-      const msg = ["<b>你在他還沒哭的時候就接住他了。</b><span>一杯水、少寫一點，就夠了。</span>", "<b>他剛開始不配合，你就找了人手。</b><span>如果早 2 分鐘給他一杯水，也許就不用找人。</span>", "<b>你找到人手了，但是他已經躲到桌子下。</b><span>接下來大約要 20 到 40 分鐘才能平靜。</span>", "<b>現在只能帶全班離開。</b><span>9 分鐘前，一杯水可能就夠了。</span>"][k];
+      if (c.good) $(".panel .art").outerHTML = art({ img: c.good });
+      const msg = ["<b>你在他還沒哭的時候就接住他了。</b><span>一杯水、少寫一點，就夠了。</span>", "<b>你請他幫忙發本子，他轉過來了。</b><span>你自己就能處理，不用找人手。</span>", "<b>你找到人手了，但是他已經躲到桌子下。</b><span>接下來大約要 20 到 40 分鐘才能平靜。</span>", "<b>現在只能帶全班離開。</b><span>9 分鐘前，一杯水可能就夠了。</span>"][k];
       after(k ? "" : "ok", msg, "看整理").onclick = table;
       $("#low .after").insertAdjacentHTML("beforeend", `<button class="act light" type="button">再玩一次</button>`);
       $("#low .light").onclick = chain;
     });
   };
   const table = () => {
-    scene.innerHTML = `<section class="trio">${[1, 2, 3].map(n => `<div class="panel"><img class="art" src="${src(ACTIONS[n].img)}" alt=""><p class="cap"><b>看到：${ACTIONS[n].see}</b><strong>${ACTIONS[n].do}</strong>${ACTIONS[n].more}</p></div>`).join("")}</section>`;
+    scene.innerHTML = `<section class="trio quad">${[1, 2, 3, 4].map(n => `<div class="panel"><img class="art" src="${src(ACTIONS[n].img)}" alt=""><p class="cap"><b>看到：${ACTIONS[n].see}</b><strong>${ACTIONS[n].do}</strong>${ACTIONS[n].more}</p></div>`).join("")}</section>`;
   };
   draw();
 }
@@ -203,7 +205,7 @@ function episode(c) {
     sound.quiet();
     $(".panel").className = "panel main";
     $(".panel").innerHTML = `${art(o)}<div class="cap tl"><span class="clock">${c.time}</span>　<b>${c.title}</b><br>${c.you}</div>${extra}
-      <button class="eye" type="button">用他的眼睛看</button>${o.lv ? `<span class="lvl">${["", "先讓他休息", "要找支援", "全班要離開"][o.lv]}</span>` : ""}`;
+      <button class="eye" type="button">用他的眼睛看</button>${o.lv ? `<span class="lvl">${["", "先讓他休息", "要找支援", "全班要離開", "先轉移注意"][o.lv]}</span>` : ""}`;
     $(".eye").onclick = () => {
       const back = [o, extra];
       sound.noisy(); const box = $(".panel"); box.classList.add("inpov");
@@ -306,7 +308,7 @@ function practice() {
 const PAGES = [
   { n: "封面", m: "1 分", f: cover, tip: "先不說明，讓大家看畫面 5 秒，再按「先當一次小暄」。聲音請先試播。" },
   { n: "先當一次小暄", m: "3 分", f: intro, tip: "請一位同事來按。最後的「啊——！」按下去後停 3 秒，問：「剛剛你有什麼感覺？」" },
-  { n: "看到這個，先做什麼", m: "4 分", f: actions, tip: "前 4 格全場一起選。「情緒不等人」請一位老師上來按，可以故意不按，讓大家看情緒怎麼升上去。" },
+  { n: "看到這個，先做什麼", m: "4 分", f: actions, tip: "前 4 格全場一起選。第 4 格很多人會選找人手，可以問大家：「你自己還可以先試什麼？」「情緒不等人」請一位老師上來按，可以故意不按，讓大家看情緒怎麼升上去。" },
   { n: "他聽到什麼", m: "3 分", f: phrases, tip: "每一句先請一位同事換句話說，再揭曉。說法不必一字不差。" },
   { n: "你說完了，然後呢", m: "1 分", f: waiting, tip: "不要先透露答案。忍住 10 秒不按才會過關，幾乎每個人都會按下去。" },
   ...CASES.map((c, i) => ({ n: c.time + " " + c.title, m: ["2 分", "3 分", "3 分", "1.5 分", "2 分", "1.5 分"][i], f: () => episode(c), tip: ["請大家先舉手表決，再按「用他的眼睛看」，問有沒有人要改答案。", "選項聽起來都很有耐心，請選的人說說理由，再看後果。", "第一題的三個選項全部不對，先不要說。三個都試完，才會出現第四個做法。", "大家可能會選追上去拉住他。問問看：在樓梯口拉扯會怎樣？", "有一個選項看起來有效。記得按「隔天……」，看後來發生什麼事。", "有一個選項看起來有效。記得按「隔天……」。"][i] })),
@@ -348,4 +350,4 @@ addEventListener("keydown", e => {
 addEventListener("hashchange", route);
 route();
 // 先載好圖片，換格才不會停頓
-addEventListener("load", () => new Set([...CARDS, ...PHRASES, ...PHRASES.map(p => ({ img: p.after })), { img: "pov_angry" }, { img: "pov_mute" }, ...CHAIN, { img: "wait" }, { img: "wait_good" }, ...CASES.flatMap(c => c.steps.flatMap(s => s.opts.flatMap(o => o.later || []))), ...CASES.flatMap(c => [{ img: c.pov }, ...c.steps, ...c.steps.flatMap(s => s.opts)])].map(x => x.img)).forEach(n => { new Image().src = src(n); }));
+addEventListener("load", () => new Set([...CARDS, ...CARDS.map(c => ({ img: c.good })), ...PHRASES, ...PHRASES.map(p => ({ img: p.after })), { img: "pov_angry" }, { img: "pov_mute" }, ...CHAIN, { img: "wait" }, { img: "wait_good" }, ...CASES.flatMap(c => c.steps.flatMap(s => s.opts.flatMap(o => o.later || []))), ...CASES.flatMap(c => [{ img: c.pov }, ...c.steps, ...c.steps.flatMap(s => s.opts)])].map(x => x.img)).forEach(n => { new Image().src = src(n); }));
