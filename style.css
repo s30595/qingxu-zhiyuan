@@ -72,12 +72,22 @@ h2 { font-size: 1.9rem; }
 .stamp { position: absolute; right: 5%; top: 8%; border: .5rem solid #D42C14; color: #D42C14; background: rgba(255, 255, 255, .94); font-weight: 900; font-size: min(4.4rem, 13vw); line-height: 1; padding: .8rem 1.4rem; transform: rotate(-10deg); animation: slam .28s; }
 .trio { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; min-height: 0; }
 .trio .panel { display: flex; flex-direction: column; justify-content: flex-end; }
-.trio .cap { position: relative; border-width: var(--edge) 0 0; max-width: none; font-size: 1.05rem; padding: .7rem 1rem .9rem; min-height: 10.5rem; }
-.trio .panel .art { height: calc(100% - 10rem); }
-.trio strong { display: block; font-weight: 900; font-size: 1.7rem; line-height: 1.3; }
+.trio .cap { position: relative; border-width: var(--edge) 0 0; max-width: none; font-size: 1.05rem; padding: .7rem 1rem .9rem; min-height: 11rem; }
+.trio .panel .art { height: calc(100% - 10.6rem); }
+.trio strong { display: block; font-weight: 900; font-size: 1.5rem; line-height: 1.3; }
+
+.cap.see { font-size: 1.5rem; }
+.t7 { animation-duration: 7s; background: #D42C14; }
+.nope { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%) rotate(-3deg); background: #D42C14; color: #fff; border: .25rem solid var(--ink); font-weight: 900; font-size: min(2.2rem, 6vw); padding: .6rem 1.4rem; width: max-content; max-width: 88%; animation: slamc .25s; }
+.cells.only { grid-template-columns: minmax(0, 1fr) !important; }
+.cells.only button { background: var(--boy); text-align: center; font-size: 1.5rem; font-weight: 900; animation: pop .35s; }
+.after .light { grid-column: 2; }
+.after:has(.light) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.after:has(.light) .light { grid-column: auto; }
+.miss { background: var(--boy); border: var(--edge) solid var(--ink); font-weight: 900; padding: .5rem 1rem; text-align: center; }
 
 /* 他聽到什麼 */
-.line { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg); background: #fff; border: .3rem solid var(--ink); padding: 1rem 2rem; font-weight: 900; font-size: min(3.2rem, 7vw); line-height: 1.3; text-align: center; width: max-content; max-width: 88%; animation: slamc .28s; }
+.line { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%) rotate(-3deg); background: #fff; border: .3rem solid var(--ink); padding: 1rem 2rem; font-weight: 900; font-size: min(3.2rem, 7vw); line-height: 1.3; text-align: center; width: max-content; max-width: 88%; animation: slamc .28s; }
 @keyframes slamc { from { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
 .line.heard { background: #D42C14; color: #fff; }
 .line.better { background: var(--boy); }
@@ -144,6 +154,8 @@ body.solo #scene { height: auto; min-height: 100dvh; }
   .eye { right: .4rem; bottom: .4rem; }
   .eye + .lvl { right: auto; left: .4rem; bottom: .4rem; }
   .sfx { top: 24%; }
+  .after:has(.light) { grid-template-columns: minmax(0, 1fr); }
+  .cap.see { font-size: 1.1rem; bottom: .6rem; }
   .trio .panel .art { position: relative; height: 24vh; }
   .trio .cap { min-height: 0; }
   .roles .panel { height: 26vh; }
