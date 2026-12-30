@@ -8,8 +8,8 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="scene" tabindex="-1"></main>
@@ -17,8 +17,10 @@
 <aside id="note" hidden aria-label="帶領提示"></aside>
 
 <nav id="bar" aria-label="頁面控制">
-  <button id="menuBtn" type="button" aria-expanded="false">目錄</button>
-  <button id="noteBtn" type="button" aria-expanded="false">帶領提示</button>
+  <button id="menuBtn" type="button">目錄</button>
+  <button id="noteBtn" type="button">帶領提示</button>
+  <button id="soundBtn" type="button">聲音：開</button>
+  <button id="fullBtn" type="button">全螢幕</button>
   <span id="where"></span>
   <button id="prev" type="button">上一頁</button>
   <button id="next" type="button" class="go">下一頁</button>
@@ -26,7 +28,7 @@
 
 <div id="menu" hidden><div id="menuList" role="dialog" aria-label="目錄"></div></div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
